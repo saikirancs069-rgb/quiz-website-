@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Quiz</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+        }
+        .quiz-box {
+            background: white;
+            padding: 20px;
+            margin: 50px auto;
+            width: 300px;
+            border-radius: 10px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            background: blue;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <h2 id="question">Question here</h2>
+    <div id="answers"></div>
+    <button onclick="nextQuestion()">Next</button>
+    <h3 id="score"></h3>
+</div>
+
+<script>
+const quiz = [
+    { q: "Capital of India?", a: ["Mumbai","Delhi","Chennai"], correct: "Delhi" },
+    { q: "2 + 2 = ?", a: ["3","4","5"], correct: "4" },
+    { q: "HTML stands for?", a: ["Hyper Text Markup Language","High Text Machine","Hyper Tool"], correct: "Hyper Text Markup Language" }
+];
+
+let index = 0;
+let score = 0;
+
+function loadQuestion() {
+    document.getElementById("question").innerText = quiz[index].q;
+    let answers = "";
+    quiz[index].a.forEach(option => {
+        answers += `<button onclick="checkAnswer('${option}')">${option}</button>`;
+    });
+    document.getElementById("answers").innerHTML = answers;
+}
+
+function checkAnswer(ans) {
+    if (ans === quiz[index].correct) {
+        score++;
+    }
+}
+
+function nextQuestion() {
+    index++;
+    if (index < quiz.length) {
+        loadQuestion();
+    } else {
+        document.getElementById("question").innerText = "Quiz Finished!";
+        document.getElementById("answers").innerHTML = "";
+        document.getElementById("score").innerText = "Your Score: " + score;
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
